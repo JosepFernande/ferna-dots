@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 # =========================================================
 # ferna-dots — Instalador de symlinks
 # =========================================================
@@ -21,21 +20,21 @@ CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
 link_file() {
-	local src="$1"
-	local dest="$2"
+  local src="$1"
+  local dest="$2"
 
-	if [ -L "$dest" ]; then
-		echo -e "  ${YELLOW}🔗${NC} Ya es symlink: $dest"
-		return
-	fi
+  if [ -L "$dest" ]; then
+    echo -e "  ${YELLOW}🔗${NC} Ya es symlink: $dest"
+    return
+  fi
 
-	if [ -f "$dest" ] || [ -d "$dest" ]; then
-		echo -e "  ${YELLOW}⚠${NC} Existe: $dest — hacé backup manual y borralo primero"
-		return
-	fi
+  if [ -f "$dest" ] || [ -d "$dest" ]; then
+    echo -e "  ${YELLOW}⚠${NC} Existe: $dest — hacé backup manual y borralo primero"
+    return
+  fi
 
-	ln -s "$src" "$dest"
-	echo -e "  ${GREEN}✅${NC} Linked: $src → $dest"
+  ln -s "$src" "$dest"
+  echo -e "  ${GREEN}✅${NC} Linked: $src → $dest"
 }
 
 echo "🔗 Creando symlinks..."
@@ -61,16 +60,16 @@ echo ""
 
 # ── WezTerm (Windows) ──
 if [[ "${1:-}" == "--wezterm" ]]; then
-	WEZTERM_DEST="/mnt/c/Users/ferna/.wezterm.lua"
-	if [ -f "$WEZTERM_DEST" ] || [ -L "$WEZTERM_DEST" ]; then
-		echo -e "  ${YELLOW}⚠${NC} WezTerm ya existe en: $WEZTERM_DEST"
-	else
-		cp "$DOTS_DIR/.wezterm.lua" "$WEZTERM_DEST"
-		echo -e "  ${GREEN}✅${NC} WezTerm copiado a: $WEZTERM_DEST"
-	fi
+  WEZTERM_DEST="/mnt/c/Users/ferna/.wezterm.lua"
+  if [ -f "$WEZTERM_DEST" ] || [ -L "$WEZTERM_DEST" ]; then
+    echo -e "  ${YELLOW}⚠${NC} WezTerm ya existe en: $WEZTERM_DEST"
+  else
+    cp "$DOTS_DIR/.wezterm.lua" "$WEZTERM_DEST"
+    echo -e "  ${GREEN}✅${NC} WezTerm copiado a: $WEZTERM_DEST"
+  fi
 else
-	echo -e "  ${CYAN}💡${NC} Para instalar WezTerm (Windows), ejecutá:"
-	echo -e "     ./install.sh --wezterm"
+  echo -e "  ${CYAN}💡${NC} Para instalar WezTerm (Windows), ejecutá:"
+  echo -e "     ./install.sh --wezterm"
 fi
 
 echo ""
