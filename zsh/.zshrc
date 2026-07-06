@@ -24,8 +24,8 @@ export COLORTERM=truecolor
 # =========================================================
 # HOMEBREW
 # =========================================================
-if [[ -f "/home/linuxbrew/.linuxbrew/bin/brew" ]]; then
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+if command -v brew >/dev/null 2>&1; then
+  eval "$(brew shellenv)"
 fi
 # =========================================================
 # PATH
@@ -63,6 +63,7 @@ plugins=(
   zsh-syntax-highlighting
 )
 source $ZSH/oh-my-zsh.sh
+unalias gga 2>/dev/null
 
 # =========================================================
 # FZF
@@ -117,25 +118,29 @@ alias c='clear'
 # =========================================================
 # FMN
 # =========================================================
-FNM_PATH="/home/ferna/.local/share/fnm"
+FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
   export PATH="$FNM_PATH:$PATH"
-  eval "$(fnm env --use-on-cd)"
-  eval "$(fnm env --shell zsh)"
+  eval "$(fnm env --use-on-cd)" 2>/dev/null
+  eval "$(fnm env --shell zsh)" 2>/dev/null
 fi
 # =========================================================
 # GOPATH
 # =========================================================
-export GOROOT=/usr/local/go
 export GOPATH=$HOME/go
-export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
+if command -v go >/dev/null 2>&1; then
+  export GOROOT=$(go env GOROOT 2>/dev/null)
+else
+  [ -d /usr/local/go ] && export GOROOT=/usr/local/go
+fi
+export PATH=$GOPATH/bin:${GOROOT:+$GOROOT/bin}:$PATH
 # =========================================================
 # POWERLEVEL10K - Config (DEBE ir al final)
 # =========================================================
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 # pnpm
-export PNPM_HOME="/home/ferna/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;

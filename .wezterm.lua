@@ -143,14 +143,6 @@ config.colors = {
 -- └──────────────────────────────────────────────────────────────────────────────┘
 
 config.default_domain = "WSL:Ubuntu"
-config.default_prog = {
-	"wsl.exe",
-	"-d",
-	"Ubuntu",
-	"--cd",
-	"~",
-	"zsh",
-}
 config.front_end = "OpenGL"
 
 return config
