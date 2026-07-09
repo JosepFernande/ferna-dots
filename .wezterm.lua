@@ -34,7 +34,7 @@ config.hide_tab_bar_if_only_one_tab = true
 config.background = {
 	{
 		source = {
-			File = [[\\wsl.localhost\Ubuntu\home\ferna\pictures\samurai2.jpg]],
+			File = [[C:\Users\jfernandezo\Pictures\wallpaper.jpeg]],
 		},
 		horizontal_align = "Center",
 		vertical_align = "Middle",
@@ -96,45 +96,46 @@ config.send_composed_key_when_left_alt_is_pressed = false
 config.send_composed_key_when_right_alt_is_pressed = false
 
 -- ┌──────────────────────────────────────────────────────────────────────────────┐
--- │                           GENTLEMAN THEME                                    │
+-- │                              JOSEP THEME                                     │
+-- │                   One Dark Pro + Pink (aligned with p10k/tmux)               │
 -- └──────────────────────────────────────────────────────────────────────────────┘
 
 config.colors = {
-	-- Base Colors
-	foreground = "#f3f6f9",
+	-- Base Colors (background kept dark for wallpaper blend; foreground aligned to ODP silver)
+	foreground = "#abb2bf",
 	background = "#06080f",
 
-	-- Cursor
-	cursor_bg = "#e0c15a",
+	-- Cursor (ODP yellow)
+	cursor_bg = "#e5c07b",
 	cursor_fg = "#06080f",
-	cursor_border = "#e0c15a",
+	cursor_border = "#e5c07b",
 
 	-- Selection
-	selection_fg = "#f3f6f9",
-	selection_bg = "#263356",
+	selection_fg = "#abb2bf",
+	selection_bg = "#3d4350",
 
-	-- Normal Colors
+	-- Normal Colors (One Dark Pro)
 	ansi = {
-		"#06080f", -- black
-		"#cb7c94", -- red
-		"#b7cc85", -- green
-		"#ffe066", -- yellow
-		"#7fb4ca", -- blue
-		"#ff8dd7", -- magenta
-		"#7aa89f", -- cyan
-		"#f3f6f9", -- white
+		"#282c34", -- black   (ODP bg)
+		"#e06c75", -- red     (ODP red — errors)
+		"#98c379", -- green   (ODP green)
+		"#e5c07b", -- yellow  (ODP yellow)
+		"#61afef", -- blue    (ODP blue — primary)
+		"#c678dd", -- magenta (ODP purple — accents)
+		"#56b6c2", -- cyan    (ODP cyan)
+		"#abb2bf", -- white   (ODP fg silver)
 	},
 
-	-- Bright Colors
+	-- Bright Colors (ODP + pink for alignment with p10k/tmux secondary)
 	brights = {
-		"#8a8fa3", -- black
-		"#de8fa8", -- red
-		"#d1e8a9", -- green
-		"#fff7b1", -- yellow
-		"#a3d4d5", -- blue
-		"#ffaeea", -- magenta
-		"#7fb4ca", -- cyan
-		"#f3f6f9", -- white
+		"#5c6370", -- black   (ODP comment grey)
+		"#e06c75", -- red
+		"#98c379", -- green
+		"#e5c07b", -- yellow
+		"#61afef", -- blue
+		"#ff79c6", -- magenta (pink — secondary, aligned with p10k/tmux)
+		"#56b6c2", -- cyan
+		"#abb2bf", -- white
 	},
 }
 

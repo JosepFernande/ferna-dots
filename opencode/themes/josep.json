@@ -1,0 +1,59 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "theme": {
+    "primary":            "#61afef",
+    "secondary":          "#ff79c6",
+    "accent":             "#c678dd",
+    "error":              "#e06c75",
+    "warning":            "#e5c07b",
+    "success":            "#98c379",
+    "info":               "#56b6c2",
+
+    "text":               "#abb2bf",
+    "textMuted":          "#e5e9f0",
+
+    "background":         "none",
+    "backgroundPanel":    "#21252b",
+    "backgroundElement":  "#282c34",
+
+    "border":             "#6a7180",
+    "borderActive":       "#61afef",
+    "borderSubtle":       "#4e5565",
+
+    "syntaxComment":      "#e5e9f0",
+    "syntaxKeyword":      "#c678dd",
+    "syntaxFunction":     "#61afef",
+    "syntaxVariable":     "#e06c75",
+    "syntaxString":       "#98c379",
+    "syntaxNumber":       "#d19a66",
+    "syntaxType":         "#e5c07b",
+    "syntaxOperator":     "#c678dd",
+    "syntaxPunctuation":  "#abb2bf",
+
+    "diffAdded":          "#98c379",
+    "diffRemoved":        "#e06c75",
+    "diffContext":        "#e5e9f0",
+    "diffHunkHeader":     "#6a7180",
+    "diffHighlightAdded": "#98c379",
+    "diffHighlightRemoved":"#e06c75",
+    "diffAddedBg":        "#21252b",
+    "diffRemovedBg":      "#21252b",
+    "diffContextBg":      "#282c34",
+    "diffLineNumber":     "#e5e9f0",
+
+    "markdownText":       "#abb2bf",
+    "markdownHeading":    "#61afef",
+    "markdownLink":       "#ff79c6",
+    "markdownLinkText":   "#56b6c2",
+    "markdownCode":       "#98c379",
+    "markdownBlockQuote": "#e5e9f0",
+    "markdownEmph":       "#d19a66",
+    "markdownStrong":     "#e5c07b",
+    "markdownHorizontalRule": "#6a7180",
+    "markdownListItem":   "#61afef",
+    "markdownListEnumeration": "#56b6c2",
+    "markdownImage":      "#ff79c6",
+    "markdownImageText":  "#56b6c2",
+    "markdownCodeBlock":  "#abb2bf"
+  }
+}

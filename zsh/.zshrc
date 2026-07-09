@@ -55,7 +55,7 @@ setopt hist_ignore_dups
 # =========================================================
 ZSH_AUTOSUGGEST_USE_ASYNC=true
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#7f8490"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#6a7180"
 # =========================================================
 # PLUGINS
 # =========================================================
@@ -84,9 +84,9 @@ export FZF_DEFAULT_OPTS="
   --layout=reverse
   --border=rounded
   --info=inline-right
-  --color=bg:#06080f,bg+:#1b2233,fg:#f3f6f9,fg+:#ffffff
-  --color=hl:#7fb4ca,hl+:#a3d4d5
-  --color=prompt:#e0c15a,pointer:#e06c75,marker:#c678dd,spinner:#7aa89f
+  --color=bg:#282c34,bg+:#21252b,fg:#abb2bf,fg+:#e5e9f0
+  --color=hl:#61afef,hl+:#61afef
+  --color=prompt:#e5c07b,pointer:#e06c75,marker:#c678dd,spinner:#56b6c2
 "
 # =========================================================
 # ZOXIDE
@@ -110,6 +110,7 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 bindkey '^R' fzf-history-widget
 bindkey '^F' autosuggest-accept
 bindkey "^?" backward-delete-char
+
 # =========================================================
 # ALIASES
 # =========================================================
@@ -119,15 +120,14 @@ alias tree='eza --tree --icons'
 alias cat='bat'
 alias vim='nvim'
 alias c='clear'
+
 # =========================================================
-# FMN
+# FNM
 # =========================================================
-FNM_PATH="$HOME/.local/share/fnm"
-if [ -d "$FNM_PATH" ]; then
-  export PATH="$FNM_PATH:$PATH"
-  eval "$(fnm env --use-on-cd)" 2>/dev/null
-  eval "$(fnm env --shell zsh)" 2>/dev/null
+if command -v fnm >/dev/null 2>&1; then
+    eval "$(XDG_RUNTIME_DIR="$HOME/.local/share" fnm env --use-on-cd --shell zsh)"
 fi
+
 # =========================================================
 # GOPATH
 # =========================================================
@@ -142,12 +142,12 @@ export PATH=$GOPATH/bin:${GOROOT:+$GOROOT/bin}:$PATH
 # POWERLEVEL10K - Config (DEBE ir al final)
 # =========================================================
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
+# =========================================================
 # pnpm
+# =========================================================
 export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
-# pnpm end
 
