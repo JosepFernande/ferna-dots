@@ -39,6 +39,7 @@ Mis dotfiles — ecosistema terminal unificado con paleta **One Dark Pro + pink*
 | **Tmux** | Multiplexor de terminal | `tmux/.tmux.conf` (ODP+pink, Alt+g popup) |
 | **Neovim** | Editor | `nvim/` (LazyVim + onedarkpro.nvim custom) |
 | **OpenCode** | AI agent CLI | `opencode/` (Josep Theme, Engram + SDD) |
+| **Herdr** | Multiplexer & workspace de AI agents | `herdr/core/config.toml` (core TUI) + `herdr/app/` (herdr-app desktop) |
 
 ### Herramientas CLI (via Homebrew)
 
@@ -127,6 +128,9 @@ nvim  # LazyVim instala plugins automáticamente
 # 7. Configurar Atuin (opcional, para sync de historial)
 atuin login
 atuin sync
+
+# 8. Herdr (opcional, Linux)
+./install.sh --herdr
 ```
 
 ## Fix de clipboard en WSL
@@ -155,6 +159,52 @@ Dos partes:
    cat - | /mnt/c/Windows/System32/clip.exe
    ```
    Este wrapper redirige `wl-copy` a `clip.exe` de Windows.
+
+## Herdr
+
+[Herdr](https://herdr.dev) es el multiplexer & workspace de AI agents del stack: `herdr` core (TUI) + `herdr-app` (desktop). El repo versiona toda la config necesaria para instalarla en Linux (Ubuntu).
+
+### Qué se versiona
+
+| Repo | Destino (Linux) |
+|------|-----------------|
+| `herdr/app/*` | `~/.config/herdr-app/` — `settings.json`, `keys.json`, `themes/josep.json`, `layouts/main-custom.json`, `backgrounds/wallpaper.jpeg` y los mods `pane-josep` y `workspace-chrome-josep` |
+| `herdr/core/config.toml` | `~/.config/herdr/config.toml` — se renderiza al instalar: el placeholder `__HERDR_CONFIG_DIR__` se reemplaza por la ruta absoluta de la config de Herdr |
+| `herdr/core/atajos.sh` | `~/.config/herdr/atajos.sh` — cheat sheet de atajos con búsqueda (requiere fzf), se abre con `ctrl+alt+a` |
+
+### Instalación
+
+```bash
+./install.sh --herdr
+```
+
+Los archivos se **copian** (no se crean symlinks) porque herdr-app reescribe sus propios archivos:
+
+- Si ya existe un archivo con otro contenido, se respalda como `<archivo>.bak-<timestamp>` antes de reemplazarlo.
+- Si el archivo destino es idéntico, se deja tal cual.
+- Las rutas de destino se pueden sobrescribir con las variables de entorno `HERDR_APP_DIR` y `HERDR_CORE_DIR`.
+
+Después de instalar:
+
+1. En herdr-app, presionar `ctrl-shift-l` hasta que el layout activo sea `main-custom`.
+2. Si el server de Herdr está corriendo, ejecutar `herdr server reload-config`.
+
+### No versionado
+
+- Estado de la app: `shared.json`, `window.json`, `view.json`, `installed.json`, telemetry, logs, sockets.
+- Mods built-in de herdr-app.
+- El mod `token-meter`: depende de un aggregator que corre en WSL y no funciona en Ubuntu, por eso queda excluido del repo.
+
+### Actualizar el repo desde una máquina
+
+Al cambiar la config de herdr-app en una máquina, copiar los archivos modificados de vuelta desde `~/.config/herdr-app/` hacia `herdr/app/` en el repo. Nunca copiar `shared.json` ni nada del mod `token-meter`.
+
+### Tests
+
+```bash
+bash tests/herdr-install.test.sh
+bash tests/herdr-atajos.test.sh
+```
 
 ## Keybindings principales
 
@@ -240,9 +290,15 @@ ferna-dots/
 │   ├── skills/               # SDD workflow skills
 │   ├── commands/             # Custom commands
 │   └── plugins/              # TypeScript plugins (Engram, etc.)
+├── herdr/
+│   ├── app/                  # herdr-app (desktop): settings, keys, theme josep, layout main-custom, wallpaper, mods
+│   └── core/
+│       ├── config.toml       # Herdr core (TUI) para Linux (placeholder __HERDR_CONFIG_DIR__)
+│       └── atajos.sh         # Cheat sheet de atajos con búsqueda (fzf, ctrl+alt+a)
+├── tests/                    # Tests bash de install.sh (--herdr)
 ├── .gitconfig                # Git config global
 ├── .gitignore
-├── install.sh                # Instalador de symlinks
+├── install.sh                # Instalador de symlinks (flags: --wezterm, --clipboard, --herdr)
 └── README.md
 ```
 
