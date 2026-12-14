@@ -1,0 +1,108 @@
+# herdr core config — Linux (Ubuntu) variant.
+# Installed to ~/.config/herdr/config.toml by `install.sh --herdr`.
+onboarding = false
+
+# ══════════════════════════════════════════════════════
+# THEME — One Dark Pro + pink accent
+# ══════════════════════════════════════════════════════
+[theme]
+name = "one-dark"
+auto_switch = false
+
+# Pink accent to match the p10k/tmux/wezterm ecosystem
+[theme.custom]
+accent = "#ff79c6"
+
+# Higher-contrast foreground ramp — sidebar items (agents, "new", menu)
+# and headers were too dim. text = primary; subtext0/overlay1/overlay0 =
+# the secondary/muted ramp that colors sidebar rows and menu entries.
+text = "#d0d4dc"
+subtext0 = "#c3cad6"
+overlay1 = "#aab3c2"
+overlay0 = "#949db0"
+
+# Brighter sidebar borders / separators so panel edges read clearly.
+surface1 = "#4a5266"
+surface0 = "#39404f"
+
+# ══════════════════════════════════════════════════════
+# KEYBINDINGS — direct Alt shortcuts (tmux-style, prefix-less)
+# Move + create actions are case-insensitive (lowercase + Alt+Shift).
+# ══════════════════════════════════════════════════════
+[keys]
+# Pane focus (Alt + h/j/k/l)
+focus_pane_left = ["alt+h", "alt+shift+h"]
+focus_pane_down = ["alt+j", "alt+shift+j"]
+focus_pane_up = ["alt+k", "alt+shift+k"]
+focus_pane_right = ["alt+l", "alt+shift+l"]
+
+# Tab navigation = tmux "windows" (Ctrl+Alt + h/l)
+previous_tab = ["ctrl+alt+h", "ctrl+alt+shift+h"]
+next_tab = ["ctrl+alt+l", "ctrl+alt+shift+l"]
+
+# New tab / window
+new_tab = ["alt+w", "alt+shift+w"]
+rename_tab = "ctrl+alt+t"                     # rename a tab (moved off Alt+t: Claude = toggle thinking)
+
+# Spaces (workspaces) — the top-level container above tabs
+workspace_picker = ["alt+s", "alt+shift+s"]   # open / choose a space
+new_workspace = ["alt+c", "alt+shift+c"]      # create a space
+close_workspace = "ctrl+alt+d"                # close a space (moved off Alt+d: Claude/readline = delete word)
+rename_workspace = "ctrl+alt+e"               # rename (edit) a space
+previous_workspace = "ctrl+alt+k"             # previous space
+next_workspace = "ctrl+alt+j"                 # next space
+switch_workspace = "alt+1..9"                 # jump directly to space N (Alt+1..Alt+9)
+
+# Splits — mapped by intent, NOT by name (herdr naming is vim-style,
+# opposite of tmux):
+#   split_vertical   = vertical divider   = side by side (tmux -h) -> alt+v
+#   split_horizontal = horizontal divider = stacked      (tmux -v) -> alt+n
+split_vertical = "ctrl+alt+v"   # moved off Alt+v: Claude = paste image (WSL)
+split_horizontal = ["alt+n", "alt+shift+n"]
+
+# Zoom / close pane / resize mode (single case)
+zoom = ["alt+z", "alt+shift+z"]
+close_pane = ["alt+q", "alt+shift+q"]
+rename_pane = "ctrl+alt+p"                    # rename a pane (moved off Alt+p: Claude = model picker)
+resize_mode = ["alt+r", "alt+shift+r"]
+
+# Direct pane resize (no mode) — Ctrl+Alt + arrows (with Shift variant)
+resize_pane_left = ["ctrl+alt+left", "ctrl+alt+shift+left"]
+resize_pane_down = ["ctrl+alt+down", "ctrl+alt+shift+down"]
+resize_pane_up = ["ctrl+alt+up", "ctrl+alt+shift+up"]
+resize_pane_right = ["ctrl+alt+right", "ctrl+alt+shift+right"]
+
+toggle_sidebar = "ctrl+alt+b"                 # show / hide the spaces + agents sidebar
+
+# Floating scratch popup (simple modal shell, closes with Ctrl+d)
+[[keys.command]]
+key = "alt+g"
+type = "popup"
+command = "zsh"
+width = "80%"
+height = "80%"
+
+# Shortcut cheat sheet: searchable popup built from this very file (Esc closes)
+# NOTE: install.sh --herdr (T-03) replaces the path placeholder in the
+# command below with the absolute config dir ($HOME/.config/herdr).
+[[keys.command]]
+key = "ctrl+alt+a"
+type = "popup"
+command = "bash __HERDR_CONFIG_DIR__/atajos.sh"
+width = "80%"
+height = "80%"
+
+# ══════════════════════════════════════════════════════
+# UI
+# ══════════════════════════════════════════════════════
+[ui]
+status_indicators = "symbols"
+accent = "#ff79c6"
+sidebar_collapsed_mode = "compact"   # collapsed = narrow icon strip, not fully hidden
+
+[ui.sound]
+enabled = true
+
+[ui.toast]
+delivery = "terminal"
+# No [terminal] section on Linux: herdr uses $SHELL as the default shell.
